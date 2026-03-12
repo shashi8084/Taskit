@@ -1,0 +1,154 @@
+.task-item {
+    background: var(--bg-white);
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    transform: translateX(4px);
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.important-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5e0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.important-btn:hover {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+}
+
+.important-btn.active {
+    color: #fbbf24;
+}
+
+.checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.checkbox.checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.task-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.6rem;
+    border-radius: 4px;
+}
+
+.tag.design {
+    background-color: #f7e8e1;
+    color: #d95f1e;
+}
+
+.tag.important {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+.task-date {
+    font-size: 0.75rem;
+    color: #a0aec0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.delete-btn {
+    background: #fdf2f2;
+    color: #ef4444;
+    padding: 0.6rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.task-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background: #fee2e2;
+}
+
+@media (max-width: 768px) {
+    .task-item {
+        padding: 1rem;
+    }
+
+    .task-left {
+        gap: 0.75rem;
+    }
+
+    .delete-btn {
+        opacity: 0.8;
+    }
+
+    .task-meta {
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .task-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}

@@ -1,0 +1,261 @@
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-white);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    height: 100%;
+    transition: transform 0.3s ease, margin-left 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-header h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.close-sidebar-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 8px;
+    /* Added more padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    min-width: 40px;
+    /* Ensure substantial tap target */
+    min-height: 40px;
+}
+
+.close-sidebar-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--primary);
+}
+
+.nav-item-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-main);
+    text-align: left;
+}
+
+.nav-item:hover {
+    background-color: rgba(217, 95, 30, 0.05);
+    color: var(--primary);
+}
+
+.nav-item.active {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(217, 95, 30, 0.2);
+}
+
+.nav-icon {
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+.nav-text {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.delete-cat-btn {
+    position: absolute;
+    right: 8px;
+    opacity: 0;
+    background: transparent;
+    border: none;
+    color: inherit;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-item-wrapper:hover .delete-cat-btn {
+    opacity: 0.6;
+}
+
+.delete-cat-btn:hover {
+    opacity: 1 !important;
+    background: rgba(0, 0, 0, 0.1);
+    color: #ef4444;
+}
+
+.nav-item.active+.delete-cat-btn {
+    color: white;
+}
+
+.sidebar-footer {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.add-category-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px dashed var(--text-muted);
+    background: transparent;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-category-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: rgba(217, 95, 30, 0.02);
+}
+
+.add-category-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.add-category-form input {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.add-category-form input:focus {
+    border-color: var(--primary);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.form-add-btn {
+    flex: 2;
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+}
+
+.form-cancel-btn {
+    flex: 1;
+    background: var(--bg-light);
+    color: var(--text-muted);
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+}
+
+
+.sidebar-logout {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.logout-btn span {
+    font-weight: 500;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 1000;
+        /* Higher than overlay */
+        width: 280px;
+        background-color: var(--bg-white);
+        /* Ensure solid background */
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+        transform: translateX(-100%);
+        margin-left: 0 !important;
+        height: 100dvh;
+        /* Use dynamic height for sidebar too */
+    }
+
+    .app-layout:not(.sidebar-closed) .sidebar {
+        transform: translateX(0);
+    }
+
+    .app-layout.sidebar-closed .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .delete-cat-btn {
+        opacity: 0.6;
+    }
+
+    .sidebar-nav {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        /* Smooth scrolling on iOS */
+        padding-bottom: 80px;
+        /* Extra space for bottom safe area */
+    }
+}
